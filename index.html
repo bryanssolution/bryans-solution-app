@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>BRYAN'S SOLUTION</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>BRYAN'S SOLUTION</h1>
+    <p>Deliveries • Hauling • Demolition</p>
+    <button id="language">English</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2 id="welcome">Soluciones para tu hogar y negocio</h2>
+      <p id="intro">Recogidas, entregas, limpieza y demolición.</p>
+    </section>
+
+    <section>
+      <h2 id="requestTitle">Solicita un servicio</h2>
+      <form id="requestForm">
+        <input name="customer_name" placeholder="Nombre completo" required>
+        <input name="customer_phone" placeholder="Teléfono" required>
+        <input name="customer_email" type="email" placeholder="Correo electrónico">
+        <select name="service_type" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Entrega</option>
+          <option>Recogida de muebles</option>
+          <option>Limpieza de propiedades</option>
+          <option>Demolición</option>
+          <option>Otro</option>
+        </select>
+        <input name="pickup_address" placeholder="Dirección de recogida" required>
+        <input name="dropoff_address" placeholder="Dirección de entrega (si aplica)">
+        <input name="preferred_date" type="date">
+        <select name="payment_preference">
+          <option value="Cash">Efectivo</option>
+          <option value="Cash App">Cash App</option>
+          <option value="Card">Tarjeta</option>
+        </select>
+        <textarea name="job_details" placeholder="Describe el trabajo"></textarea>
+        <button type="submit">Enviar solicitud</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>BRYAN'S SOLUTION</p>
+    <p>786-273-1144</p>
+    <p>bryanhualing@gmail.com</p>
+  </footer>
+</body>
+</html>
