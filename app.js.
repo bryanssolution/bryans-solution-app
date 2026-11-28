@@ -1,0 +1,58 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("requestForm");
+
+  if (!form) return;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!window.supabase || !window.SUPABASE_URL ||
+        !window.SUPABASE_KEY ||
+        window.SUPABASE_KEY === "PEGA_AQUI_TU_CLAVE_PUBLICABLE") {
+      alert("La conexión todavía no está configurada. Inténtalo más tarde.");
+      return;
+    }
+
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Enviando...";
+
+    const data = new FormData(form);
+
+    const request = {
+      customer_name: data.get("customer_name").trim(),
+      customer_phone: data.get("customer_phone").trim(),
+      customer_email: data.get("customer_email").trim() || null,
+      service_type: data.get("service_type"),
+      pickup_address: data.get("pickup_address").trim(),
+      dropoff_address: data.get("dropoff_address").trim() || null,
+      preferred_date: data.get("preferred_date") || null,
+      payment_preference: data.get("payment_preference"),
+      job_details: data.get("job_details").trim() || null
+    };
+
+    try {
+      const client = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_KEY
+      );
+
+      const { error } = await client
+        .from("service_requests")
+        .insert([request]);
+
+      if (error) throw error;
+
+      alert("¡Solicitud enviada correctamente! Gracias por elegir BRYAN'S SOLUTION.");
+      form.reset();
+
+    } catch (error) {
+      console.error(error);
+      alert("No se pudo enviar la solicitud. Inténtalo nuevamente.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Enviar solicitud";
+    }
+  });
+});
